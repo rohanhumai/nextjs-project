@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+/* ---------------- Sidebar Components ---------------- */
+@layer components {
+  .sidebar-icon {
+    @apply relative flex items-center justify-center h-12 w-12 mt-12 mb-2 mx-auto 
+    shadow-lg bg-white/10 backdrop-blur-lg text-gray-300 hover:bg-white/20 hover:text-white 
+    rounded-3xl hover:rounded-lg transition-all duration-300 ease-linear cursor-pointer;
+  }
+
+  .sidebar-tooltip {
+    @apply absolute w-auto p-2 m-2 min-w-max left-14 rounded-md shadow-md 
+    text-white bg-black/70 backdrop-blur-md text-xs font-bold transition-all duration-100 
+    scale-0 origin-left;
+  }
+}
+
+/* ---------------- Gradient Flow Animation ---------------- */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 3s linear infinite;
+}
+
+/* ---------------- Scrollbar (WhatsApp style) ---------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2); /* softer for glassmorphism */
+  border-radius: 10px;
+}
+
+/* ---------------- Gradient Stripes Animation ---------------- */
+@keyframes gradient-stripes {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.animate-gradient-stripes {
+  background: linear-gradient(
+    90deg,
+    green 0%,
+    green 25%,
+    red 25%,
+    red 50%,
+    blue 50%,
+    blue 75%,
+    yellow 75%,
+    yellow 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-stripes 5s linear infinite;
+}
+
+/* ---------------- Glassmorphism Utility ---------------- */
+.glass-panel {
+  @apply backdrop-blur-lg bg-white/10 rounded-2xl shadow-lg;
+}
